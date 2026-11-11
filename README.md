@@ -11,7 +11,7 @@ Small AutoHotkey v2 scripts I use for mouse chords, one-handed dictation, focus 
 ## Scripts
 
 - `WindowsDictation.ahk`: LButton + RButton triggers Windows speech input; Ctrl+CapsLock is a keyboard alternative.
-- `MouseEmojiPanel.ahk`: MButton + RButton opens the emoji panel.
+- `MouseMiddleRightLeftClick.ahk`: holding MButton and pressing RButton provides a replacement left click.
 - `MouseNavigationOneNoteSearch_rmb,lmb.ahk`: OneNote-only RMB+LMB invokes search.
 - `MouseNavigationChords_mmb•lmb.ahk`: MButton/LButton chords for back/forward.
 - `beepsOnenote.ahk`: focus timer beeps while OneNote is active.
