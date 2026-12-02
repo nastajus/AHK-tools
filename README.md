@@ -15,6 +15,7 @@ Small AutoHotkey v2 scripts I use for mouse chords, one-handed dictation, focus 
 - `MouseNavigationOneNoteSearch_rmb,lmb.ahk`: OneNote-only RMB+LMB invokes search.
 - `MouseNavigationChords_mmb•lmb.ahk`: MButton/LButton chords for back/forward.
 - `beepsOnenote.ahk`: focus timer beeps while OneNote is active.
+- `OneNoteFormatHotkeys.ahk`: OneNote formatting and navigation shortcuts, including `Ctrl+Shift+D` to switch the shared Office interface between Black and White themes.
 - `beepsYoutube.ahk`: playback timer beeps for YouTube.
 - `beepsVSCode.ahk`: focus timer beeps while VS Code is active.
 - `ActivityWatchWatchdog.ahk`: monitors `aw-watcher-window_AURA`, auto-recovers on failure, and logs incidents.

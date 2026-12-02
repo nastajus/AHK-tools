@@ -8,6 +8,10 @@
 ; Navigation button near the upper-left of the OneNote window. Microsoft
 ; documents that this button toggles the pane, but does not list a dedicated
 ; keyboard shortcut for it in the shortcut reference.
+; Ctrl+Shift+D toggles the shared Office interface theme between Black and
+; White. A hidden PowerShell UI Automation helper invokes OneNote's actual
+; theme control, so the running interface updates immediately without sending
+; keyboard input. The Office theme also applies to other desktop Office apps.
 
 SetOneNoteFont(fontName, fontSize := "") {
     Send "^d"
@@ -47,6 +51,21 @@ ToggleOneNoteSidebar() {
     MouseMove startX, startY, 0
 }
 
+ToggleOneNoteOfficeTheme() {
+    static isRunning := false
+
+    if isRunning
+        return
+
+    isRunning := true
+    try {
+        helperPath := A_ScriptDir "\OneNoteThemeToggle.ps1"
+        RunWait 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' helperPath '"',, "Hide"
+    } finally {
+        isRunning := false
+    }
+}
+
 #HotIf WinActive("ahk_exe ONENOTE.EXE")
 
 +^f:: {
@@ -59,6 +78,10 @@ ToggleOneNoteSidebar() {
 
 +^s:: {
     ToggleOneNoteSidebar()
+}
+
++^d:: {
+    ToggleOneNoteOfficeTheme()
 }
 
 #HotIf
