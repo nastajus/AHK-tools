@@ -1,18 +1,27 @@
+param(
+    [Parameter(Mandatory = $true)]
+    [long] $WindowHandle
+)
+
 $ErrorActionPreference = 'Stop'
+$paramError = 'OneNoteThemeToggle.ps1 requires the active OneNote window handle.'
 
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 
 function Get-OneNoteRoot {
-    $process = Get-Process ONENOTE -ErrorAction SilentlyContinue |
-        Where-Object MainWindowHandle -ne 0 |
-        Select-Object -First 1
-
-    if (-not $process) {
-        throw 'No open OneNote window was found.'
+    if (-not $WindowHandle) {
+        throw $paramError
     }
 
-    [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle(
+        [System.IntPtr]::new($WindowHandle)
+    )
+    if (-not $root) {
+        throw 'The active OneNote window is no longer available.'
+    }
+
+    $root
 }
 
 function Find-DescendantById {
@@ -90,6 +99,7 @@ try {
 
     Invoke-Element $fileButton
     $openedBackstage = $true
+    Start-Sleep -Milliseconds 200
 
     $account = Wait-ForElement -Description 'The OneNote Account page' -Lookup {
         $currentRoot = Get-OneNoteRoot
@@ -100,6 +110,7 @@ try {
         [System.Windows.Automation.SelectionItemPattern]::Pattern
     )
     $selection.Select()
+    Start-Sleep -Milliseconds 350
 
     $themingGroup = Wait-ForElement -Description 'The Office Theme control' -Lookup {
         $currentRoot = Get-OneNoteRoot
@@ -134,6 +145,7 @@ try {
         [System.Windows.Automation.ExpandCollapsePattern]::Pattern
     )
     $expandPattern.Expand()
+    Start-Sleep -Milliseconds 150
 
     $targetTheme = Wait-ForElement -Description 'The requested Office theme option' -Lookup {
         $currentRoot = Get-OneNoteRoot
@@ -144,6 +156,7 @@ try {
         [System.Windows.Automation.SelectionItemPattern]::Pattern
     )
     $targetSelection.Select()
+    Start-Sleep -Milliseconds 500
 } finally {
     if ($openedBackstage) {
         try {

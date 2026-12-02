@@ -57,10 +57,17 @@ ToggleOneNoteOfficeTheme() {
     if isRunning
         return
 
+    ; Use the exact OneNote window that received the hotkey. OneNote can have
+    ; several top-level windows, while its process exposes only one as the
+    ; nominal "main" window.
+    windowHandle := WinExist("A")
+    KeyWait "Ctrl"
+    KeyWait "Shift"
+
     isRunning := true
     try {
         helperPath := A_ScriptDir "\OneNoteThemeToggle.ps1"
-        RunWait 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' helperPath '"',, "Hide"
+        RunWait 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' helperPath '" -WindowHandle ' windowHandle,, "Hide"
     } finally {
         isRunning := false
     }
