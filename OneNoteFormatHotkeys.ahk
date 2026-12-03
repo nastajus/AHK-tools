@@ -12,17 +12,41 @@
 ; White. A hidden PowerShell UI Automation helper invokes OneNote's actual
 ; theme control, so the running interface updates immediately without sending
 ; keyboard input. The Office theme also applies to other desktop Office apps.
+; D and F use physical scan codes below so layout/key-label changes cannot
+; make the theme shortcut accidentally invoke a formatting shortcut.
+; The font shortcuts use ribbon KeyTips because Microsoft documents the Home
+; tab formatting controls, but does not list a direct OneNote shortcut for
+; setting an arbitrary font family by name.
 
 SetOneNoteFont(fontName, fontSize := "") {
-    Send "^d"
+    ; Do not start the ribbon sequence while the triggering modifiers are
+    ; still physically down; Office otherwise treats the KeyTips as text.
+    KeyWait "Ctrl"
+    KeyWait "Shift"
+    KeyWait "Alt"
+
+    ; Home -> Font name box
+    Send "{Alt}"
+    Sleep 60
+    Send "h"
+    Sleep 60
+    Send "f"
+    Sleep 60
+    Send "f"
     Sleep 80
     SendText fontName
     Send "{Enter}"
 
     if (fontSize != "") {
+        ; Home -> Font size box
+        Send "{Alt}"
         Sleep 60
-        Send "^+p"
+        Send "h"
         Sleep 60
+        Send "f"
+        Sleep 60
+        Send "s"
+        Sleep 80
         SendText fontSize
         Send "{Enter}"
     }
@@ -75,11 +99,11 @@ ToggleOneNoteOfficeTheme() {
 
 #HotIf WinActive("ahk_exe ONENOTE.EXE")
 
-+^f:: {
++^SC021:: {
     SetOneNoteFont("Calibri")
 }
 
-^!+f:: {
+^!+SC021:: {
     SetOneNoteFont("Calibri", "16")
 }
 
@@ -87,7 +111,7 @@ ToggleOneNoteOfficeTheme() {
     ToggleOneNoteSidebar()
 }
 
-+^d:: {
++^SC020:: {
     ToggleOneNoteOfficeTheme()
 }
 
